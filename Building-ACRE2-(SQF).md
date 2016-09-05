@@ -55,7 +55,9 @@ To start the game using this build, you can use the following modline:
 
 ### Create a Release Build
 
-To create a complete build of ACRE2 that you can use without the source files, execute `make_release.py` in the `tools` folder. This will populate the `release` folder with binarized PBOs that you can redistribute. These handle like those of any other mod.
+~~To create a complete build of ACRE2 that you can use without the source files, execute `make.py` in the `tools` folder. This will populate the `release` folder with binarized PBOs that you can redistribute. These handle like those of any other mod.~~
+
+_Tool unfinished at the moment._
 
 ## File Patching
 
