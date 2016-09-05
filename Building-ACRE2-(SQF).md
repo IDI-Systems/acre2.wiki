@@ -53,6 +53,8 @@ To start the game using this build, you can use the following modline:
 -mod=@CBA_A3;idi\clients\acre
 ```
 
+You will also need `acre.dll` and `ACRE2Arma.dll` placed in `idi\clients\acre` folder. You can obtain those from last stable release or [build them yourself](../Building-ACRE2-(CPP)). TeamSpeak plugin is not required for basic operation. _This will be made automatic in the future._
+
 ### Create a Release Build
 
 ~~To create a complete build of ACRE2 that you can use without the source files, execute `make.py` in the `tools` folder. This will populate the `release` folder with binarized PBOs that you can redistribute. These handle like those of any other mod.~~
