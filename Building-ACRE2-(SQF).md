@@ -34,7 +34,7 @@ If you just want to create a quick and dirty build, you can also directly downlo
 
 Navigate to `tools` folder in command line.
 ```
-cd <path-to-cloned-repository>/tools
+cd <path-to-cloned-repository>\tools
 ```
 Execute `setup.py` to create symbolic links to P-drive and Arma 3 directory required for building.
 
