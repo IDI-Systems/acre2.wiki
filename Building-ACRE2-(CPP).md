@@ -9,8 +9,8 @@
 
 ## Prepare Libraries
 
-- Place `lzo` library folder into `extensions\lib` folder.
-- Rename DirectXTK `Src` folder to `directxtk` and place it into `extensions\lib` folder (do not remove `directxtk\CMakeLists.txt` already present in that folder).
+- Place `lzo` library folder into `extensions\src\ACRE2Arma\lib` folder.
+- Rename DirectXTK `Src` folder to `directxtk` and place it into `extensions\src\ACRE2Arma\lib` folder (do not remove `directxtk\CMakeLists.txt` already present in that folder).
 
 ## Configure Qt
 
