@@ -27,7 +27,7 @@ find_package(Qt5Widgets 5.7.0 EXACT REQUIRED)
 find_package(Qt5Core 5.7.0 EXACT REQUIRED)
 find_package(Qt5Gui 5.7.0 EXACT REQUIRED)
 ```
-- Do **NOT** commit this file (you may add it in your local ignore `.git/info/exclude`).
+- Do **NOT** commit this file (you may add it in your local ignore `.git\info\exclude`).
 
 ## Build Project (Windows)
 
