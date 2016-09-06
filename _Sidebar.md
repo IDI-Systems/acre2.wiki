@@ -2,6 +2,7 @@
 
 **User Guides**
   - [Feature List](https://github.com/IDI-Systems/acre2/wiki/Feature-List)
+  - [Installation Instructions](https://github.com/IDI-Systems/acre2/wiki/Installation-Instructions)
   - [Basic Concepts](https://github.com/IDI-Systems/acre2/wiki/Basic-Concepts)
   - [Direct Speech](https://github.com/IDI-Systems/acre2/wiki/Direct-Speech)
   - [Radio Signal Loss](https://github.com/IDI-Systems/acre2/wiki/Radio-Signal-Loss)
