@@ -2,7 +2,6 @@
 
 - [CMake](https://cmake.org/) (>=v3.x)
 - [Visual Studio 2015](https://www.visualstudio.com/en-us/downloads/download-visual-studio-vs.aspx)
-- [DirectX SDK](https://www.microsoft.com/en-gb/download/details.aspx?id=6812)
 - [Qt](https://www.qt.io/download-open-source/)
 - [lzo](http://www.oberhumer.com/opensource/lzo/) library
 - [DirectXTK](https://github.com/Microsoft/DirectXTK) library
