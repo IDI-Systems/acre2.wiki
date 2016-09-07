@@ -53,13 +53,29 @@ To start the game using this build, you can use the following modline:
 -mod=@CBA_A3;idi\clients\acre
 ```
 
-You will also need `acre.dll` and `ACRE2Arma.dll` placed in `idi\clients\acre` folder. You can obtain those from last release or [build them yourself](../Building-ACRE2-(CPP)). TeamSpeak plugin is not required for basic operation. _This will be made automatic in the future._
+You will also need `acre.dll` and `ACRE2Arma.dll` placed in `idi\clients\acre` folder. You can obtain those from last release or [build them yourself](../Building-ACRE2-(CPP)). TeamSpeak plugin is not required for basic operation.
 
 ### Create a Release Build
 
-~~To create a complete build of ACRE2 that you can use without the source files, execute `make.py` in the `tools` folder. This will populate the `release` folder with binarized PBOs that you can redistribute. These handle like those of any other mod.~~
+To create a complete build of ACRE2 that you can use without the source files you will need:
+- All [C++ requirements](./Building-ACRE2-(CPP)#requirements) (including [prepared libraries](./Building-ACRE2-(CPP)#prepare-libraries) and [configured Qt](./Building-ACRE2-(CPP)#configure-qt))
+- `msbuild` in `PATH` environment variable (usually `C:\Program Files (x86)\MSBuild\14.0\Bin`)
+- `vcredist_x86_2012.exe` and `vcredist_x86_2015.exe` in `extras\vcredist` folder
 
-_Tool unfinished at the moment._
+When the requirements are met:
+- Increase version number in `addons\main\script_version.hpp` according to [semver.org](http://www.semver.org)
+- Execute `make.py version compile force check_external release` in the `tools` folder
+
+This will populate the `release` folder with binarized PBOs, compiled extensions, copied extras, bisigns and a bikey. Additionally, 2 archive files will also be created in the folder, one general and one for Steam which includes the required Steam extension. The folder and archives handle like those of any other mod.
+
+Different `make.py` command line options include:
+- `version` - update version number in all files and leave them in working directory (leaving this out will still update the version in all files present in the `release` folder, but they will be reverted to not disturb the working directory)
+- `compile` - compile extensions (leaving this out will simply copy extensions if already present)
+- `force` - force rebuild all PBOs, even those already present in the `release` directory (combined with `compile` it will also trigger rebuild of all extensions)
+- `check_external` - check external references
+- `release` - create release packages/arhives
+- `<component1> <component2>` - build only specified component(s) (incompatible with `release`)
+- `force <component1> <component2>` - force rebuild specified component(s) (incompatible with `release`)
 
 ## File Patching
 
