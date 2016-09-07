@@ -70,8 +70,8 @@ This will populate the `release` folder with binarized PBOs, compiled extensions
 
 Different `make.py` command line options include:
 - `version` - update version number in all files and leave them in working directory (leaving this out will still update the version in all files present in the `release` folder, but they will be reverted to not disturb the working directory)
-- `compile` - compile extensions (leaving this out will simply copy extensions if already present)
-- `force` - force rebuild all PBOs, even those already present in the `release` directory (combined with `compile` it will also trigger rebuild of all extensions)
+- `compile` - compile extensions incrementally (leaving this out will simply copy extensions if already present)
+- `force` - force rebuild all PBOs, even those already present in the `release` directory (combined with `compile` it will also rebuild all extensions)
 - `check_external` - check external references
 - `release` - create release packages/arhives
 - `<component1> <component2>` - build only specified component(s) (incompatible with `release`)
