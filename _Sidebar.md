@@ -23,7 +23,7 @@
 
 **Development**
 - [Branching and Release](https://github.com/IDI-Systems/acre2/wiki/Branching-and-Release)
-- [Building ACRE2 (SQF)](https://github.com/IDI-Systems/acre2/wiki/Building-ACRE2-(SQF))
-- [Building ACRE2 (C++)](https://github.com/IDI-Systems/acre2/wiki/Building-ACRE2-(CPP))
+- [Building ACRE2](https://github.com/IDI-Systems/acre2/wiki/Building-ACRE2)
+- [Building ACRE2 Extensions](https://github.com/IDI-Systems/acre2/wiki/Building-ACRE2-Extensions)
 - [Coding Guidelines (SQF)](https://github.com/IDI-Systems/acre2/wiki/Coding-Guidelines-(SQF))
 - [Coding Guidelines (C++)](https://github.com/IDI-Systems/acre2/wiki/Coding-Guidelines-(CPP))

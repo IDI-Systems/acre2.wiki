@@ -53,14 +53,14 @@ To start the game using this build, you can use the following modline:
 -mod=@CBA_A3;idi\clients\acre
 ```
 
-You will also need `acre.dll` and `ACRE2Arma.dll` placed in `idi\clients\acre` folder. You can obtain those from last release or [build them yourself](../Building-ACRE2-(CPP)). TeamSpeak plugin is not required for basic operation.
+You will also need `acre.dll` and `ACRE2Arma.dll` placed in `idi\clients\acre` folder. You can obtain those from last release or [build them yourself](../Building-ACRE2-Extensions). TeamSpeak plugin is not required for basic operation.
 
 ### Create a Release Build
 
 To create a complete build of ACRE2 that you can use without the source files you will need:
-- All [C++ requirements](./Building-ACRE2-(CPP)#requirements) (including [prepared libraries](./Building-ACRE2-(CPP)#prepare-libraries) and [configured Qt](./Building-ACRE2-(CPP)#configure-qt))
+- All [C++ requirements](./Building-ACRE2-Extensions#requirements) (including [prepared libraries](./Building-ACRE2-Extensions#prepare-libraries) and [configured Qt](./Building-ACRE2-Extensions#configure-qt))
 - `msbuild` in `PATH` environment variable (usually `C:\Program Files (x86)\MSBuild\14.0\Bin`)
-- `vcredist_x86_2012.exe` and `vcredist_x86_2015.exe` in `extras\vcredist` folder
+- `vcredist_x86_2012.exe` and `vcredist_x86_2015.exe` in `extras\vcredist` folder (unchanged, copy from an older build)
 
 When the requirements are met:
 - Increase version number in `addons\main\script_version.hpp` according to [semver.org](http://www.semver.org)
