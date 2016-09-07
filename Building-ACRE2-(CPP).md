@@ -36,4 +36,4 @@ find_package(Qt5Gui 5.7.0 EXACT REQUIRED)
 - Run `cmake ..`.
 - Visual Studio Project should be by default, if not use the `-G` option and choose the right CMake generator.
 - Compile projects.
-- Extensions files will be copied to their appropriate locations automatically (ready for Test and Release builds).
+- Extensions files will be copied to their appropriate locations automatically (ready for [test](../Building-ACRE2-(SQF)#create-a-test-build) and [release](../Building-ACRE2-(SQF)#create-a-release-build) builds).
