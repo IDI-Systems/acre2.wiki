@@ -35,7 +35,7 @@ _This is done automatically when doing a [release build](./Building-ACRE2-(SQF)#
 
 - Open a command prompt and navigate to the folder in which you downloaded or Git cloned out the Intercept source.
 - Navigate to the `extensions\vcproj` dir.
-- Run `cmake ..`.
+- Run `cmake ..`
 - Visual Studio Project should be by default, if not use the `-G` option and choose the right CMake generator.
 - Compile projects.
 - Extensions files will be copied to their appropriate locations automatically (ready for [test](./Building-ACRE2-(SQF)#create-a-test-build) and [release](./Building-ACRE2-(SQF)#create-a-release-build) builds).
