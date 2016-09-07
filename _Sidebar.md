@@ -1,28 +1,29 @@
 **[Home](https://github.com/IDI-Systems/acre2/wiki)**
 
 **User Guides**
-  - [Feature List](https://github.com/IDI-Systems/acre2/wiki/Feature-List)
-  - [Installation Instructions](https://github.com/IDI-Systems/acre2/wiki/Installation-Instructions)
-  - [Basic Concepts](https://github.com/IDI-Systems/acre2/wiki/Basic-Concepts)
-  - [Direct Speech](https://github.com/IDI-Systems/acre2/wiki/Direct-Speech)
-  - [Radio Signal Loss](https://github.com/IDI-Systems/acre2/wiki/Radio-Signal-Loss)
-  - **Radio Guides**
-    - [AN/PRC-343 PRR](https://github.com/IDI-Systems/acre2/wiki/AN-PRC-343)
-    - [AN/PRC-148](https://github.com/IDI-Systems/acre2/wiki/AN-PRC-148)
-    - [AN/PRC-152](https://github.com/IDI-Systems/acre2/wiki/AN-PRC-152)
-    - [AN/PRC-117F](https://github.com/IDI-Systems/acre2/wiki/AN-PRC-117F)
-    - [AN/PRC-77](https://github.com/IDI-Systems/acre2/wiki/AN-PRC-77)
-  - **Technical Details**
-    - [Component System](https://github.com/IDI-Systems/acre2/wiki/Component-System)
+- [Feature List](https://github.com/IDI-Systems/acre2/wiki/Feature-List)
+- [Installation Instructions](https://github.com/IDI-Systems/acre2/wiki/Installation-Instructions)
+- [Basic Concepts](https://github.com/IDI-Systems/acre2/wiki/Basic-Concepts)
+- [Direct Speech](https://github.com/IDI-Systems/acre2/wiki/Direct-Speech)
+- [Radio Signal Loss](https://github.com/IDI-Systems/acre2/wiki/Radio-Signal-Loss)
+- **Radio Guides**
+  - [AN/PRC-343 PRR](https://github.com/IDI-Systems/acre2/wiki/AN-PRC-343)
+  - [AN/PRC-148](https://github.com/IDI-Systems/acre2/wiki/AN-PRC-148)
+  - [AN/PRC-152](https://github.com/IDI-Systems/acre2/wiki/AN-PRC-152)
+  - [AN/PRC-117F](https://github.com/IDI-Systems/acre2/wiki/AN-PRC-117F)
+  - [AN/PRC-77](https://github.com/IDI-Systems/acre2/wiki/AN-PRC-77)
+- **Technical Details**
+  - [Component System](https://github.com/IDI-Systems/acre2/wiki/Component-System)
 
 **API**
-  - [API Documentation](http://acre.idi-systems.com/api/)
-  - [Mission Making Intro](https://github.com/IDI-Systems/acre2/wiki/Mission-Making-Introduction)
-  - [Mission Making Guide](http://acre.idi-systems.com/api/examples.html)
-  - [Vehicle Attenuation](https://github.com/IDI-Systems/acre2/wiki/Vehicle-Attenuation)
+- [API Documentation](http://acre.idi-systems.com/api/)
+- [Mission Making Intro](https://github.com/IDI-Systems/acre2/wiki/Mission-Making-Introduction)
+- [Mission Making Guide](http://acre.idi-systems.com/api/examples.html)
+- [Vehicle Attenuation](https://github.com/IDI-Systems/acre2/wiki/Vehicle-Attenuation)
 
 **Development**
-  - [Building ACRE2 (SQF)](https://github.com/IDI-Systems/acre2/wiki/Building-ACRE2-(SQF))
-  - [Building ACRE2 (C++)](https://github.com/IDI-Systems/acre2/wiki/Building-ACRE2-(CPP))
-  - [Coding Guidelines (SQF)](https://github.com/IDI-Systems/acre2/wiki/Coding-Guidelines-(SQF))
-  - [Coding Guidelines (C++)](https://github.com/IDI-Systems/acre2/wiki/Coding-Guidelines-(CPP))
+- [Branching and Release](https://github.com/IDI-Systems/acre2/wiki/Brancing-and-Release)
+- [Building ACRE2 (SQF)](https://github.com/IDI-Systems/acre2/wiki/Building-ACRE2-(SQF))
+- [Building ACRE2 (C++)](https://github.com/IDI-Systems/acre2/wiki/Building-ACRE2-(CPP))
+- [Coding Guidelines (SQF)](https://github.com/IDI-Systems/acre2/wiki/Coding-Guidelines-(SQF))
+- [Coding Guidelines (C++)](https://github.com/IDI-Systems/acre2/wiki/Coding-Guidelines-(CPP))
