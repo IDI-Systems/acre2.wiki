@@ -31,6 +31,8 @@ find_package(Qt5Gui 5.7.0 EXACT REQUIRED)
 
 ## Build Project (Windows)
 
+_This is done automatically when doing a [release build](./Building-ACRE2-(SQF)#create-a-release-build) with `compile` option.
+
 - Open a command prompt and navigate to the folder in which you downloaded or Git cloned out the Intercept source.
 - Navigate to the `extensions\vcproj` dir.
 - Run `cmake ..`.
