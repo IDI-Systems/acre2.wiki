@@ -22,7 +22,7 @@
 - [Vehicle Attenuation](https://github.com/IDI-Systems/acre2/wiki/Vehicle-Attenuation)
 
 **Development**
-- [Branching and Release](https://github.com/IDI-Systems/acre2/wiki/Brancing-and-Release)
+- [Branching and Release](https://github.com/IDI-Systems/acre2/wiki/Branching-and-Release)
 - [Building ACRE2 (SQF)](https://github.com/IDI-Systems/acre2/wiki/Building-ACRE2-(SQF))
 - [Building ACRE2 (C++)](https://github.com/IDI-Systems/acre2/wiki/Building-ACRE2-(CPP))
 - [Coding Guidelines (SQF)](https://github.com/IDI-Systems/acre2/wiki/Coding-Guidelines-(SQF))
