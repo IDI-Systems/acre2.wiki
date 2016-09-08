@@ -10,7 +10,7 @@ The existing radios in ACRE should serve as good examples of what is possible. I
 When a radio is given to a player it is 'initialized' this creates an instance of the radio model. Every radiotype typically has a set of presets available to it each of these typically store their own freqencies. When a radio is initalized, the cnannel data is set to that of the currently active preset by default this is 'default' unless an API call is made (e.g. `["ACRE_PRC343","default2"] call acre_sys_api_fnc_setPreset`)
 
 ### Radio Presets
-The radio presets typically store the channel settings. Typically there should always be 4 presets, ideally they should be set to be independent of each other so they can be used by different teams:
+The radio presets typically store the channel settings. Typically there should always be 4 presets, ideally they should be set to be independent frequencies of each other so they can be used by different teams:
 
 ```
 default - This is the default preset
@@ -65,7 +65,7 @@ handlEndTransmission
 handleMultipleTransmission
 ```
 
-The sensitivity (minimum signal strength the radio can pick up) should also go in here as well.
+The sensitivity (minimum signal strength the radio can pick up) should also go in here as well. In the below code the sensitivity of the radio is -117, any signal with a strength less than it is discarded.
 ```
 _squelch = -117 + HASH_GET(_channel, "squelch");
 if(_signalDbM < _squelch) then {
@@ -73,7 +73,7 @@ if(_signalDbM < _squelch) then {
 
 
 ## Components
-ACRE also has a component system where components can be added and removed from radios. Antennas are treated as components and must be setup in `radio/CfgAcreRadios.hpp`. Appropriate connectors must also be specified for the radio. Typically radios use either BNC or TNC connectors for the antennas. The components a radio starts with are determined in `defaultComponents`
+ACRE also has a [component system](https://github.com/IDI-Systems/acre2/wiki/Component-System) where components can be added and removed from radios. Antennas are treated as components and must be setup in `radio/CfgAcreRadios.hpp`. Appropriate connectors must also be specified for the radio. Typically radios use either BNC or TNC connectors for the antennas. The components a radio starts with are determined in the `defaultComponents` property.
 
 ```
 connectors[] = {
@@ -85,16 +85,16 @@ defaultComponents[] = {
 					};
 ```
 
-Antennas themselves are defined in the `sys_antennas` component of ACRE. You can find the latest specification [in the sys_antenna CfgAcreComponents.hpp](https://github.com/IDI-Systems/acre2/blob/master/addons/sys_antenna/CfgAcreComponents.hpp)
+Antennas themselves are defined in the `sys_antennas` component of ACRE. You can find the available antennas in the [sys_antenna CfgAcreComponents.hpp](https://github.com/IDI-Systems/acre2/blob/master/addons/sys_antenna/CfgAcreComponents.hpp)
 
 
 ## Create the dialog config
 The easiest approach for handling the artwork is to use a layer based system where all artwork is paa files of size 2048x2048. Each control/knob should have its own set of textures with a texture for each state that will be rendered on top of a background image and alongside the other knobs/controls.
 
 ### Graphical parts
-Typically `RADIOTYPE_RadioDialog.hpp` is used to define the radio dialog. A control should be defined for every graphical element that needs to be displayed and altered. All 'graphical' controls should be the same size and use the same positions/sizes in the config file. 
+Typically `RADIOTYPE_RadioDialog.hpp` is used to define the radio dialog. A control should be defined for every graphical element that needs to be displayed and altered. All 'graphical' controls should be the same size and use the same positions/sizes in the config file. If you want to tweak the scale/size of the radio on screen tweak the NEW_SCALE macro. This is used to ensure compatability with multi screen setups. Wide radios should be based off SafeZoneH and Tall radios should be based off SafeZoneW (For wide radios see the AN/PRC-117F or AN-PRC77 configs - For tall radios seem the AN/PRC-343, AN/PRC-148 or AN/PRC-152 configs.
 
-Typically this should follow the following format:
+Typically this should follow this format format:
 ```
 BEGIN_CONTROL(CONTROL_GRAPHICAL_PART_NAME, RADIO_RscPicture, 300)
 	x=safeZoneX + safeZoneW - NEW_SCALE * SafeZoneH - 1/16 * safeZoneW;
@@ -106,7 +106,7 @@ END_CONTROL
 ```
 
 ### Clickable controls
-A control should also be defined for every clickable area but these should be separate and will not have a background, but should use a tooltip to indicate it is a clickable area. Typically each clickable control should have its function script e.g. fn_onCONTROLPress.qf
+A config control should be defined for every clickable area/control but these should be separate of the graphical part of the control which will serve as a background. The clickable part should use a tooltip to indicate it is a clickable area. Typically each clickable control should also have its function script e.g. fn_onCONTROLPress.qf
 
 ```
 BEGIN_CONTROL(CONTROL_CLICKABLE_PART_NAME, RADIO_RscButton, 201)
