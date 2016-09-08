@@ -1,14 +1,13 @@
 # Implementing a new radio
-For best artwork results you should have your own textured model to create the ingame radio interface. So we'll assume you have one.
+For best artwork results you should have your own textured model to create the ingame radio interface. To simplify things we'll assume you already have one and are able to render images of it.
 
-In ACRE every radio object is treated as a unique object with its own settings (frequencies, channels etc). To a player this means if they pick up someone's else radio it will be in the exact same state the last player left it in (knob positions etc). As such every radio model has its own a data model behind it that is responsible for storing the settings.  ACRE automatically syncs this data model of every radio between clients as long as you stick with the data model as described below.
+In ACRE every radio object is treated as a unique object with its own settings (volume, channel frequencies etc). To a player this means if they pick up someone's else radio it will be in the exact same state the last player left it in (knob positions/selected channel etc). As such every radio model has its own a data model behind it that is responsible for storing the settings.  ACRE automatically syncs this data model of every radio between clients as long as you stick with the data model as described below.
 
-The existing radios in ACRE should serve as good examples of what is possible and indicate the general structure, I would recommend getting familiar with them. The SEM52SL and AN/PRC-343 in particular are fairly simple radios.
+The existing radios in ACRE should serve as good examples of what is possible. I would recommend getting loosely familiar with them. The SEM52SL and AN/PRC-343 in particular are fairly simple radios.
 
 ## Creating the data model
 
-
-When a radio is given to a player it is 'initialized' this creates an instance of the radio model. Every radiotype typically has a set of presets available to it each of these typically store their own freqencies.
+When a radio is given to a player it is 'initialized' this creates an instance of the radio model. Every radiotype typically has a set of presets available to it each of these typically store their own freqencies. When a radio is initalized, the cnannel data is set to that of the currently active preset by default this is 'default' unless an API call is made (e.g. `["ACRE_PRC343","default2"] call acre_sys_api_fnc_setPreset`)
 
 ### Radio Presets
 The radio presets typically store the channel settings. Typically there should always be 4 presets, ideally they should be set to be independent of each other so they can be used by different teams:
