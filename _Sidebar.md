@@ -14,7 +14,7 @@
   - [AN/PRC-77](https://github.com/IDI-Systems/acre2/wiki/AN-PRC-77)
 - **Technical Details**
   - [Component System](https://github.com/IDI-Systems/acre2/wiki/Component-System)
-  - [Create a new radio](https://github.com/IDI-Systems/acre2/wiki/Creating-a-new-radio)
+  - [Creating a new radio](https://github.com/IDI-Systems/acre2/wiki/Creating-a-new-radio)
 
 **API**
 - [API Documentation](http://acre.idi-systems.com/api/)
