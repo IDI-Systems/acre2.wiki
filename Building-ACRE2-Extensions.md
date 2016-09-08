@@ -33,9 +33,9 @@ find_package(Qt5Gui 5.7.0 EXACT REQUIRED)
 
 _This is done automatically when doing a [release build](./Building-ACRE2#create-a-release-build) with `compile` option._
 
-- Open a command prompt and navigate to the folder in which you downloaded or Git cloned out the Intercept source.
+- Open a command prompt and navigate to the folder in which you downloaded or Git cloned out the ACRE2 source.
 - Navigate to the `extensions\vcproj` dir.
 - Run `cmake ..`
-- Visual Studio Project should be by default, if not use the `-G` option and choose the right CMake generator.
+- Visual Studio project should be selected by default, if not use the `-G` option and choose the right CMake generator.
 - Compile projects.
-- Extensions files will be copied to their appropriate locations automatically (ready for [test](./Building-ACRE2#create-a-test-build) and [release](./Building-ACRE2#create-a-release-build) builds).
+- Extensions files will also be copied to their appropriate locations automatically after compilation (ready for [test](./Building-ACRE2#create-a-test-build) and [release](./Building-ACRE2#create-a-release-build) builds).
