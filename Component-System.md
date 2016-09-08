@@ -1,121 +1,39 @@
-# Implementing a new radio
-For best artwork results you should have your own textured model to create the ingame radio interface. To simplify things we'll assume you already have one and are able to render images of it.
+# Component System
 
-In ACRE every radio object is treated as a unique object with its own settings (volume, channel frequencies etc). To a player this means if they pick up someone's else radio it will be in the exact same state the last player left it in (knob positions/selected channel etc). As such every radio model has its own a data model behind it that is responsible for storing the settings.  ACRE automatically syncs this data model of every radio between clients as long as you stick with the data model as described below.
+## Overview
 
-The existing radios in ACRE should serve as good examples of what is possible. I would recommend getting loosely familiar with them. The SEM52SL and AN/PRC-343 in particular are fairly simple radios.
+The ACRE2 component system is designed to build physical links between different ACRE components, be it radios, antennas, fill devices, racks, etc. Using a tree like topology components can define connections to other components through compatible connectors on each device. Connected components can be simple components (non-unique, no custom parameters, such as simple antennas) with no further connections or complex components (for example radios) that can link to other components, including themselves, through multiple connectors.
 
-## Creating the data model
+Each connection has attributes that explain the nature of the connection. These attributes are defined as free form and functionality can be built around definitions of attributes. This allows for thing such as defining the physical characteristics of a connection, such as the type of wire, the physical wire in the game world (for example when attaching a radio to a remote antenna) and other things that are needed by the connection.
 
-When a radio is given to a player it is 'initialized' this creates an instance of the radio model. Every radiotype typically has a set of presets available to it each of these typically store their own freqencies. When a radio is initalized, the cnannel data is set to that of the currently active preset by default this is 'default' unless an API call is made (e.g. `["ACRE_PRC343","default2"] call acre_sys_api_fnc_setPreset`)
+The component system implements the same data system that radios use in ACRE2 (as of the current release ACRE2 radios are defined as complex ACRE components). All complex components implement events for handling new connections to other components and disconnecting from components. Furthermore all complex components that are connected can exchange messages with each other as events. This allows for programming specific inter-device functionality.
 
-### Radio Presets
-The radio presets typically store the channel settings. Typically there should always be 4 presets, ideally they should be set to be independent frequencies of each other so they can be used by different teams:
+Components now also extend to in game vehicle objects. Early in ACRE2 the data system only handled unique ID'd items in an inventory. That is not the case now. In game objects can now define themselves as unique ACRE components and the data system will handle them appropriately, allowing you to extend the same functionality to them that was previously only available to items in your inventory (or in the cargo of a vehicle). This includes the ability to define component connections.
 
-```
-default - This is the default preset
-default2 - Given to east side by modules
-default3 - Given to west side by modules
-default4 - Given to independent side by modules
-```
+## Core Concepts
 
-Each of these is created in:
-`RADIO/functions/fnc_presetInformation.sqf` - This files creates the radio presets.
+### Components
 
-### General radio settings
-General radio settings (On state/Volume) are setup in the initialize radio function.
-`radio/fnc_initializeRadio.sqf` - This file sets up the data.
+Components exist as two types, *simple* and *complex*. 
 
-### Getters/Setters
-Most data states also have their own getters and setters these are typically setup in `radio/CfgAcreRadios.hpp` under `class interfaces`. In the radio framework template these are all already defined.
-Some static data isn't initialised in the presetInformation/initializeRadio functions to save on the need. Below is a loosely annotated list on what most of these scripts are for.
+#### Simple
 
-```
-getChannelData - Get the data for the specified channel
-getChannelDescription - Get the information to display in the yellow and black broadcasting hint/ 
-getCurrentChannel - Get the channel number
-getCurrentChannelData - Get data for the current channel
-getExternalAudioPosition - Used for position of speaker
-getListInfo - Get the information to display in the yellow and black broadcasting hint/
-getOnOffState - Is the radio on/off
-getSpatial - Get the radio output mode: "LEFT", "CENTER" or "RIGHT"
-getState - Generic get data function
-getStates -
-getVolume - Get the radio volume
-isExternalAudio - Is the radio outputting as a speaker
-setChannelData
-setCurrentChannel
-setOnOffState
-setSpatial
-setState
-setVolume
-handlePTTDown
-handlePTTUp
-handleSignalData
-openGui
-```
+A simple component is any component that has no further available connections. It can be thought of as a terminating point for any chain of connected components. This would include things like speakers or antennas that do not have any complex functionality nor do any further devices attach to them. It is important to remember though that things traditionally defined as a simple component do not have to be simple components. For example an antenna or a speaker can just as easily be a complex component.
+
+#### Complex
+
+A complex component is any component that is uniquely identifiable and has the ability to maintain a unique state. Furthermore they are able to have more than one connector. A complex component for example is a radio. A radio retains a unique state, has multiple connectors, and is fully unique in the game world.
+
+### Connectors
+
+Connectors are defined in both complex and simple components. A simple component only has one connector where as a complex component can have as many connectors as needed. A connector has a type defined that determines it's ability to connect to another component.
+
+### Connections
+
+With a component and a connector you can establish connections. In the component system these exist purely as a data structure. There is no physical restrictions implemented beyond their ability to connect to each others connectors. There is no need for a device to physically exist in the same container or near each other for them to be connected in the component system. Physical restrictions will be added through helper functionality that can maintain the physical constraints of a system (for example, objects being required to be in the same parent container, or within a certain distance of each other). The component's data system is purely concerned with the data relationship between components.
+
+### Attributes
+
+Attributes are defined for connections (technically defined on connectors, but at the moment only defined for a connection). A connections attributes are shared between both components connectors. Attributes allow for the definition of anything that is needed to define the nature of the connection. For example a remote antenna would define the physical linkage (read wire) it has with the radio through an attribute. This attribute can be inspected by any system to determine additional needed functionality, such as signal loss, or if the connection is physically sound.
 
 
-### Signal Processor 
-The following events are available for handling incoming signals. The handleMultipleTransmission is the most important and is used to determine which incoming radios can be heard. This is useful for implementing custom crypto.  
-
-```
-handleBeginTransmission
-handlEndTransmission
-handleMultipleTransmission
-```
-
-The sensitivity (minimum signal strength the radio can pick up) should also go in here as well. In the below code the sensitivity of the radio is -117, any signal with a strength less than it is discarded.
-```
-_squelch = -117 + HASH_GET(_channel, "squelch");
-if(_signalDbM < _squelch) then {
-```
-
-
-## Components
-ACRE also has a [component system](https://github.com/IDI-Systems/acre2/wiki/Component-System) where components can be added and removed from radios. Antennas are treated as components and must be setup in `radio/CfgAcreRadios.hpp`. Appropriate connectors must also be specified for the radio. Typically radios use either BNC or TNC connectors for the antennas. The components a radio starts with are determined in the `defaultComponents` property.
-
-```
-connectors[] = {
-					{"Antenna", ACRE_CONNECTOR_BNC},
-					{"Audio/Data", ACRE_CONNECTOR_U_283}
-				};
-defaultComponents[] = {
-						{0, "ACRE_120CM_VHF_BNC"} // Connector index, Component name
-					};
-```
-
-Antennas themselves are defined in the `sys_antennas` component of ACRE. You can find the available antennas in the [sys_antenna CfgAcreComponents.hpp](https://github.com/IDI-Systems/acre2/blob/master/addons/sys_antenna/CfgAcreComponents.hpp)
-
-
-## Create the dialog config
-The easiest approach for handling the artwork is to use a layer based system where all artwork is paa files of size 2048x2048. Each control/knob should have its own set of textures with a texture for each state that will be rendered on top of a background image and alongside the other knobs/controls.
-
-### Graphical parts
-Typically `RADIOTYPE_RadioDialog.hpp` is used to define the radio dialog. A control should be defined for every graphical element that needs to be displayed and altered. All 'graphical' controls should be the same size and use the same positions/sizes in the config file. If you want to tweak the scale/size of the radio on screen tweak the NEW_SCALE macro. This is used to ensure compatability with multi screen setups. Wide radios should be based off SafeZoneH and Tall radios should be based off SafeZoneW (For wide radios see the AN/PRC-117F or AN-PRC77 configs - For tall radios seem the AN/PRC-343, AN/PRC-148 or AN/PRC-152 configs.
-
-Typically this should follow this format format:
-```
-BEGIN_CONTROL(CONTROL_GRAPHICAL_PART_NAME, RADIO_RscPicture, 300)
-	x=safeZoneX + safeZoneW - NEW_SCALE * SafeZoneH - 1/16 * safeZoneW;
-	y=SafeZoneY + SafeZoneH - NEW_SCALE * SafeZoneH + 2/8 * safeZoneW;
-	w=NEW_SCALE * SafeZoneH;
-	h=NEW_SCALE * SafeZoneH;
-	text = "RADIO\data\knobs\CONTROL\PATH_TO_PAA.paa";
-END_CONTROL
-```
-
-### Clickable controls
-A config control should be defined for every clickable area/control but these should be separate of the graphical part of the control which will serve as a background. The clickable part should use a tooltip to indicate it is a clickable area. Typically each clickable control should also have its function script e.g. fn_onCONTROLPress.qf
-
-```
-BEGIN_CONTROL(CONTROL_CLICKABLE_PART_NAME, RADIO_RscButton, 201)
-	x=((((0.416-0.543)*(1.15/0.8))+0.5) * SafeZoneH) + SafeZoneY; // This needs tweaking to the correct position
-	y=((((0.595-0.5)*(1.15/0.8))+0.5) * SafeZoneH) + SafeZoneY; // This needs tweaking to the correct position
-	w=(1.15/0.8)*0.050*SafeZoneH;
-	h=(1.15/0.8)*0.050*SafeZoneH;
-	text = ""; // This should always be blank
-	onMouseButtonUp = QUOTE(_this call FUNC(onCONTROLPress)); // 
-	toolTip = "Change channel"; // Tool tip this text
-END_CONTROL
-```
