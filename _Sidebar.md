@@ -12,9 +12,11 @@
   - [AN/PRC-152](https://github.com/IDI-Systems/acre2/wiki/AN-PRC-152)
   - [AN/PRC-117F](https://github.com/IDI-Systems/acre2/wiki/AN-PRC-117F)
   - [AN/PRC-77](https://github.com/IDI-Systems/acre2/wiki/AN-PRC-77)
+  - [SEM52SL](https://github.com/IDI-Systems/acre2/wiki/SEM52SL)
 - **Technical Details**
   - [Component System](https://github.com/IDI-Systems/acre2/wiki/Component-System)
   - [Creating a new radio](https://github.com/IDI-Systems/acre2/wiki/Creating-a-new-radio)
+  - [Radio signal debug](https://github.com/IDI-Systems/acre2/wiki/Radio-Signal-Debug)
 
 **API**
 - [API Documentation](http://acre.idi-systems.com/api/)
