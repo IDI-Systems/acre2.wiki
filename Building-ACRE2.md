@@ -60,7 +60,6 @@ You will also need `acre.dll` and `ACRE2Arma.dll` placed in `idi\clients\acre` f
 To create a complete build of ACRE2 that you can use without the source files you will need:
 - All [C++ requirements](./Building-ACRE2-Extensions#requirements)
 - `msbuild` in `PATH` environment variable (usually `C:\Program Files (x86)\MSBuild\14.0\Bin`)
-- `vcredist_x86_2012.exe` and `vcredist_x86_2015.exe` in `extras\vcredist` folder (unchanged, copy from an older build)
 - Ensure `.hpp` is **NOT** in pboProject's "Exclude From Pbo" list
 
 When the requirements are met:
