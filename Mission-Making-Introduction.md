@@ -124,15 +124,15 @@ There are two main commands API commands for setting the languages of a unit. Fi
 
 For a unit we wish to speak 'English' we would call the following of code. 
 ```
-[“en”] call acre_api_fnc_babelSetSpokenLanguages;
+["en"] call acre_api_fnc_babelSetSpokenLanguages;
 ["en"] call acre_api_fnc_babelSetSpeakingLanguage;
 ```
 If we want a unit to speak multiple languages we can easily add more in:
 ```
-[“en”, "fa", "gr"] call acre_api_fnc_babelSetSpokenLanguages;
+["en", "fa", "gr"] call acre_api_fnc_babelSetSpokenLanguages;
 ["en"] call acre_api_fnc_babelSetSpeakingLanguage;
 ```
 
 # Examples
-* Included in the @ACRE2/extras/examples/ folder you should find some sample scripts.
-* [ACRE2 API Examples Page](http://acre.idi-systems.com/api/examples.html)
+- Included in the @ACRE2/extras/examples/ folder you should find some sample scripts.
+- [ACRE2 API Examples Page](http://acre.idi-systems.com/api/examples.html)
