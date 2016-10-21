@@ -78,7 +78,7 @@ Different `make.py` command line options include:
 - `increment_major` - increments _major_ version number ~~and resets _minor_ and _patch_ version numbers to `0`~~
 - `compile` - compile extensions incrementally (leaving this out will simply copy extensions if already present)
 - `force` - force rebuild all PBOs, even those already present in the `release` directory (combined with `compile` it will also rebuild all extensions)
-- `check_external` - check external references
+- `check_external` - check external references (incompatible only with `<component1> <component2>` and `force <component1> <component2>`)
 - `release` - create release packages/archives
 - `<component1> <component2>` - build only specified component(s) (incompatible with `release`)
 - `force <component1> <component2>` - force rebuild specified component(s) (incompatible with `release`)
