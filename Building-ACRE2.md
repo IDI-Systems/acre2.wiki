@@ -38,11 +38,14 @@ cd <path-to-cloned-repository>\tools
 ```
 Execute `setup.py` to create symbolic links to P-drive and Arma 3 directory required for building.
 
-Should the script fail, you can create the required links manually. First, create `idi\clients` folders both in your Arma 3 directory and on your P-drive. Then run the following commands as admin, replacing the text in brackets with the appropriate paths:
+Should the script fail, you can create the required links manually. First, create `idi` folders both in your Arma 3 directory and on your P-drive. Then run the following commands as admin, replacing the text in brackets with the appropriate paths:
+
 ```bat
-mklink /J "[Arma 3 installation folder]\idi\clients\acre" "[location of the ACRE2 project]"
-mklink /J "P:\idi\clients\acre" "[location of the ACRE2 project]"
+mklink /J "[Arma 3 installation folder]\idi\acre" "[location of the ACRE2 project]"
+mklink /J "P:\idi\acre" "[location of the ACRE2 project]"
 ```
+
+Then, copy the `cba` folder from the `tools` folder to `P:\x\cba`. Create the `x` folder if needed. That folder contains the parts of the CBA source code that are required for the macros to work.
 
 ### Create a Test Build
 
@@ -63,8 +66,7 @@ To create a complete build of ACRE2 that you can use without the source files yo
 - Ensure `.hpp` is **NOT** in pboProject's "Exclude From Pbo" list
 
 When the requirements are met:
-- Increase version number in `addons\main\script_version.hpp` according to [semver.org](http://www.semver.org)
-- Execute `make.py version increment_build compile force check_external release` in the `tools` folder
+- Execute `make.py version increment_build compile force check_external release <other-increment-args>` in the `tools` folder, replacing `<other-increment-args>` with part(s) of version you want to increment (options described below)
 
 This will populate the `release` folder with binarized PBOs, compiled extensions, copied extras, bisigns and a bikey. Additionally, 2 archive files will also be created in the folder, one general and one for Steam which includes the required Steam extension. The folder and archives handle like those of any other mod.
 
