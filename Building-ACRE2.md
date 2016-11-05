@@ -66,7 +66,7 @@ To create a complete build of ACRE2 that you can use without the source files yo
 - Ensure `.hpp` is **NOT** in pboProject's "Exclude From Pbo" list
 
 When the requirements are met:
-- Execute `make.py version increment_build <other-increment-args> compile force check_external release` in the `tools` folder, replacing `<other-increment-args>` with the part of version you want to increment (options described below)
+- Execute `make.py version increment_build <other-increment-args> compile force checkexternal release` in the `tools` folder, replacing `<other-increment-args>` with the part of version you want to increment (options described below)
 
 This will populate the `release` folder with binarized PBOs, compiled extensions, copied extras, bisigns and a bikey. Additionally, 2 archive files will also be created in the folder, one general and one for Steam which includes the required Steam extension. The folder and archives handle like those of any other mod.
 
@@ -78,7 +78,7 @@ Different `make.py` command line options include:
 - `increment_major` - increments _major_ version number and resets _minor_ and _patch_ version numbers to `0`
 - `compile` - compile extensions incrementally (leaving this out will simply copy extensions if already present)
 - `force` - force rebuild all PBOs, even those already present in the `release` directory (combined with `compile` it will also rebuild all extensions)
-- `check_external` - check external references (incompatible only with `<component1> <component2>` and `force <component1> <component2>`)
+- `checkexternal` - check external references (incompatible only with `<component1> <component2>` and `force <component1> <component2>`)
 - `release` - create release packages/archives
 - `<component1> <component2>` - build only specified component(s) (incompatible with `release`)
 - `force <component1> <component2>` - force rebuild specified component(s) (incompatible with `release`)
