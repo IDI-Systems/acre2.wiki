@@ -108,7 +108,7 @@ For setups where you would like to just set the same languages spoken by the ent
 
 Example: This function creates the languages and will check the local unit and setup their languages automatically to match the settings.
 ```
-[ [west, "English", "French"], [east, "Russian"], [civilian, "French"] ] call acre_api_fnc_setupMission;
+[ [west, "English", "French"], [east, "Russian"], [civilian, "French"] ] call acre_api_fnc_babelSetupMission;
 ```
 
 ### Defining the languages.
